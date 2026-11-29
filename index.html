@@ -7,256 +7,410 @@
 
 <style>
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Tahoma, Arial, sans-serif;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: white;
-  background:
-    linear-gradient(rgba(5,12,30,.68),rgba(5,12,30,.78)),
-    url("college.jpeg") center center / cover fixed;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px 12px;
+    min-height: 100vh;
+    min-height: 100svh;
+    background:
+        linear-gradient(rgba(5,15,35,.72),rgba(5,15,35,.83)),
+        url("college.jpeg") center center / cover no-repeat;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.container {
-  width: 100%;
-  max-width: 760px;
-  background: rgba(25,35,57,.91);
-  border: 1px solid rgba(0,220,255,.45);
-  border-radius: 28px;
-  padding: 35px 25px;
-  text-align: center;
-  box-shadow: 0 0 35px rgba(0,190,255,.28);
-  backdrop-filter: blur(12px);
-}
-
-.logo {
-  width: 76px;
-  height: 76px;
-  margin: auto;
-  border-radius: 22px;
-  background: linear-gradient(135deg,#168dff,#00d9e9);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 35px;
-  box-shadow: 0 0 25px #00bfff77;
-}
-
-h1 {
-  font-size: clamp(30px,6vw,48px);
-  margin: 22px 0 10px;
-  color: white;
-  text-shadow: 0 0 15px #00cfff;
-}
-
-.university {
-  color: #00dfff;
-  font-size: 17px;
-  letter-spacing: 2px;
-}
-
-.subtitle {
-  color: #c7d6eb;
-  line-height: 1.9;
-  font-size: 16px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 16px;
-  margin-top: 30px;
-}
-
-.card {
-  background: rgba(9,20,42,.8);
-  border: 1px solid #168bc9;
-  border-radius: 18px;
-  padding: 23px 15px;
-  box-shadow: 0 0 15px #008cff22;
-}
-
-.card h2 {
-  color: #00dfff;
-  font-size: 21px;
-}
-
-.card p {
-  color: #c5d2e6;
-  line-height: 1.8;
-  min-height: 55px;
-}
-
-button {
-  border: none;
-  cursor: pointer;
-  border-radius: 12px;
-  padding: 15px;
-  width: 100%;
-  color: white;
-  background: linear-gradient(100deg,#087cff,#00cfff);
-  font-size: 17px;
-  font-weight: bold;
-  box-shadow: 0 0 15px #008cff55;
-}
-
-button:hover {
-  box-shadow: 0 0 25px #00dfff;
+.main {
+    width: min(94%, 950px);
+    height: 94%;
+    max-height: 850px;
+    border: 1px solid rgba(0,220,255,.6);
+    border-radius: 28px;
+    background: rgba(8,22,48,.82);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px rgba(0,190,255,.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 18px;
+    text-align: center;
 }
 
 .language {
-  width: auto;
-  padding: 10px 18px;
-  margin-bottom: 22px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
 }
 
-.signature {
-  border-top: 1px solid #52647d;
-  margin-top: 30px;
-  padding-top: 22px;
-  line-height: 2;
-  color: #cbd8eb;
+.language button {
+    background: transparent;
+    border: 1px solid #00d9ff;
+    color: white;
+    padding: 9px 16px;
+    border-radius: 20px;
+    cursor: pointer;
 }
 
-.signature strong {
-  color: #00dfff;
-  font-size: 18px;
+.university {
+    color: #00e5ff;
+    font-size: clamp(12px,2vw,18px);
+    letter-spacing: 4px;
 }
 
-footer {
-  margin-top: 20px;
-  color: #8296b4;
-  font-size: 13px;
+h1 {
+    font-size: clamp(30px,6vw,65px);
+    color: white;
+    text-shadow: 0 0 10px #00cfff,
+                 0 0 25px #008cff;
+    direction: ltr;
+    margin: 8px 0;
 }
 
-@media(max-width:550px) {
-  .container {
-    padding: 28px 17px;
-  }
+.line {
+    width: 100px;
+    height: 4px;
+    background: #00e5ff;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #00e5ff;
+}
 
-  .cards {
-    grid-template-columns: 1fr;
-  }
+.subtitle {
+    font-size: clamp(15px,2.5vw,23px);
+    line-height: 1.7;
+    color: #dceaff;
+}
 
-  .card p {
-    min-height: auto;
-  }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+    width: 100%;
+    max-width: 720px;
+}
+
+.card {
+    border: 1px solid #00cfff;
+    border-radius: 22px;
+    padding: 22px 15px;
+    background: rgba(0,15,40,.65);
+    box-shadow: 0 0 18px rgba(0,190,255,.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.card h2 {
+    color: #00e5ff;
+    font-size: clamp(17px,2.5vw,25px);
+}
+
+.card p {
+    color: #dceaff;
+    font-size: clamp(12px,1.8vw,16px);
+    line-height: 1.7;
+}
+
+.action {
+    width: 100%;
+    padding: 15px 8px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(100deg,#087cff,#00d9f5);
+    color: white;
+    font-size: clamp(14px,2vw,20px);
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(0,190,255,.35);
+    transition: .25s;
+}
+
+.action:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px #00d9ff;
+}
+
+.footer {
+    border-top: 1px solid rgba(150,210,255,.35);
+    width: 100%;
+    padding-top: 14px;
+    line-height: 1.9;
+}
+
+.footer h3 {
+    font-size: clamp(14px,2vw,19px);
+    color: white;
+}
+
+.footer .name {
+    color: #00e5ff;
+    font-size: clamp(15px,2.3vw,23px);
+    font-weight: bold;
+}
+
+.footer small {
+    color: #9eb6d8;
+    font-size: 12px;
+    direction: ltr;
+    display: block;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-content {
+    width: min(100%,400px);
+    padding: 25px;
+    border: 1px solid #00d9ff;
+    border-radius: 20px;
+    background: #101f3b;
+    text-align: center;
+    box-shadow: 0 0 25px #008cff;
+}
+
+.modal-content h2 {
+    color: #00e5ff;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+@media(max-width:600px) {
+    .main {
+        width: 94%;
+        height: 94%;
+        padding: 12px;
+        border-radius: 23px;
+    }
+
+    .cards {
+        gap: 10px;
+    }
+
+    .card {
+        padding: 13px 8px;
+        gap: 9px;
+        border-radius: 17px;
+    }
+
+    .card p {
+        line-height: 1.5;
+    }
+
+    .action {
+        padding: 12px 5px;
+    }
+
+    .footer {
+        padding-top: 8px;
+    }
+
+    .language {
+        top: 8px;
+        left: 8px;
+    }
+}
+
+@media(max-height:650px) {
+    .main {
+        padding: 7px;
+        gap: 5px;
+    }
+
+    .card {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .footer {
+        padding-top: 5px;
+    }
+
+    .subtitle {
+        line-height: 1.3;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-
-<button class="language" onclick="changeLanguage()">
-English
+<button class="language" onclick="toggleLanguage()">
+    English
 </button>
 
-<div class="logo">U</div>
+<main class="main">
 
-<div class="university">
-AL-HUDA UNIVERSITY COLLEGE
-</div>
+    <div class="university" id="university">
+        AL-HUDA UNIVERSITY COLLEGE
+    </div>
 
-<h1>AL-HUDA CHALLENGE</h1>
+    <h1>AL-HUDA CHALLENGE</h1>
 
-<p class="subtitle" id="subtitle">
-منصة التحدي والإبداع الجامعي
-<br>
-اكتشف ذكاءك، نافس زملاءك، واصنع الفوز!
-</p>
+    <div class="line"></div>
 
-<div class="cards">
+    <div class="subtitle" id="subtitle">
+        منصة التحدي والإبداع الجامعي
+        <br>
+        اكتشف ذكاءك، نافس زملاءك، واصنع الفوز!
+    </div>
 
-<div class="card">
-<h2 id="studentTitle">🎓 دخول الطالب</h2>
+    <section class="cards">
 
-<p id="studentText">
-شارك في المسابقة من هاتفك ونافس زملاءك مباشرة.
-</p>
+        <div class="card">
+            <h2 id="studentTitle">🎓 دخول الطالب</h2>
 
-<button onclick="alert('سيتم تفعيل دخول الطالب في المرحلة القادمة')"
-id="studentButton">
-دخول المسابقة
-</button>
-</div>
+            <p id="studentText">
+                شارك في المسابقة من هاتفك ونافس زملاءك مباشرة.
+            </p>
 
-<div class="card">
-<h2 id="adminTitle">⚙️ لوحة المدير</h2>
+            <button class="action" onclick="showModal('student')"
+            id="studentButton">
+                دخول المسابقة
+            </button>
+        </div>
 
-<p id="adminText">
-إنشاء المسابقات وإضافة الأسئلة ومتابعة النتائج.
-</p>
+        <div class="card">
+            <h2 id="adminTitle">⚙️ لوحة المدير</h2>
 
-<button onclick="alert('سيتم تفعيل لوحة المدير في المرحلة القادمة')"
-id="adminButton">
-دخول المدير
-</button>
-</div>
+            <p id="adminText">
+                إنشاء المسابقات وإضافة الأسئلة ومتابعة النتائج.
+            </p>
 
-</div>
+            <button class="action" onclick="showModal('admin')"
+            id="adminButton">
+                دخول المدير
+            </button>
+        </div>
 
-<div class="signature">
-كلية الهدى الجامعة
-<br>
-إعداد وتصميم
-<br>
-<strong>عبدالله حسام صاعب</strong>
-</div>
+    </section>
 
-<footer>
-AL-HUDA CHALLENGE © 2026
-<br>
-THE FUTURE STARTS HERE
-</footer>
+    <footer class="footer">
+        <h3 id="college">كلية الهدى الجامعة</h3>
 
+        <p id="prepared">إعداد وتصميم</p>
+
+        <div class="name">عبدالله حسام صاعب</div>
+
+        <small>
+            AL-HUDA CHALLENGE © 2026
+            <br>
+            THE FUTURE STARTS HERE
+        </small>
+    </footer>
+
+</main>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle">AL-HUDA CHALLENGE</h2>
+        <p id="modalText"></p>
+        <button class="action" onclick="closeModal()" id="closeButton">
+            إغلاق
+        </button>
+    </div>
 </div>
 
 <script>
+
 let english = false;
 
-function changeLanguage() {
-  english = !english;
+function toggleLanguage() {
+    english = !english;
 
-  document.documentElement.lang = english ? "en" : "ar";
-  document.documentElement.dir = english ? "ltr" : "rtl";
+    document.documentElement.lang = english ? "en" : "ar";
+    document.documentElement.dir = english ? "ltr" : "rtl";
 
-  document.querySelector(".language").innerText =
-    english ? "العربية" : "English";
+    document.querySelector(".language").textContent =
+        english ? "العربية" : "English";
 
-  document.getElementById("subtitle").innerHTML =
-    english
-    ? "University Challenge Platform<br>Discover your intelligence, compete and win!"
-    : "منصة التحدي والإبداع الجامعي<br>اكتشف ذكاءك، نافس زملاءك، واصنع الفوز!";
+    document.getElementById("university").textContent =
+        english ? "AL-HUDA UNIVERSITY COLLEGE" : "AL-HUDA UNIVERSITY COLLEGE";
 
-  document.getElementById("studentTitle").innerText =
-    english ? "🎓 Student Login" : "🎓 دخول الطالب";
+    document.getElementById("subtitle").innerHTML =
+        english
+        ? "University Challenge & Creativity Platform<br>Show your knowledge, compete and win!"
+        : "منصة التحدي والإبداع الجامعي<br>اكتشف ذكاءك، نافس زملاءك، واصنع الفوز!";
 
-  document.getElementById("studentText").innerText =
-    english ? "Join the competition from your phone."
-    : "شارك في المسابقة من هاتفك ونافس زملاءك مباشرة.";
+    document.getElementById("studentTitle").textContent =
+        english ? "🎓 Student Entry" : "🎓 دخول الطالب";
 
-  document.getElementById("studentButton").innerText =
-    english ? "Join Competition" : "دخول المسابقة";
+    document.getElementById("studentText").textContent =
+        english ? "Join the competition from your phone and compete with your classmates." :
+        "شارك في المسابقة من هاتفك ونافس زملاءك مباشرة.";
 
-  document.getElementById("adminTitle").innerText =
-    english ? "⚙️ Admin Panel" : "⚙️ لوحة المدير";
+    document.getElementById("studentButton").textContent =
+        english ? "Enter Competition" : "دخول المسابقة";
 
-  document.getElementById("adminText").innerText =
-    english ? "Create competitions and manage questions."
-    : "إنشاء المسابقات وإضافة الأسئلة ومتابعة النتائج.";
+    document.getElementById("adminTitle").textContent =
+        english ? "⚙️ Admin Panel" : "⚙️ لوحة المدير";
 
-  document.getElementById("adminButton").innerText =
-    english ? "Admin Login" : "دخول المدير";
+    document.getElementById("adminText").textContent =
+        english ? "Create competitions, add questions and follow results." :
+        "إنشاء المسابقات وإضافة الأسئلة ومتابعة النتائج.";
+
+    document.getElementById("adminButton").textContent =
+        english ? "Admin Login" : "دخول المدير";
+
+    document.getElementById("college").textContent =
+        english ? "Al-Huda University College" : "كلية الهدى الجامعة";
+
+    document.getElementById("prepared").textContent =
+        english ? "Designed by" : "إعداد وتصميم";
+
+    document.getElementById("closeButton").textContent =
+        english ? "Close" : "إغلاق";
 }
+
+function showModal(type) {
+    const modal = document.getElementById("modal");
+    const title = document.getElementById("modalTitle");
+    const text = document.getElementById("modalText");
+
+    if(type === "student") {
+        title.textContent = english ? "Student Entry" : "دخول الطالب";
+
+        text.textContent = english
+        ? "Welcome! The competition system will be connected in the next development stage."
+        : "أهلاً بك! سيتم ربط نظام المسابقة والأسئلة في المرحلة القادمة من التطوير.";
+    } else {
+        title.textContent = english ? "Admin Panel" : "لوحة المدير";
+
+        text.textContent = english
+        ? "The admin management system will be connected in the next development stage."
+        : "سيتم تجهيز لوحة المدير وإدارة الأسئلة والطلاب والنتائج في المرحلة القادمة.";
+    }
+
+    modal.style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
 </script>
 
 </body>
