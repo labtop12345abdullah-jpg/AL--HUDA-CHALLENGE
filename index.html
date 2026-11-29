@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL-HUDA CHALLENGE</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;
+font-family:Arial,sans-serif;
+background:#070b18;color:white;
+display:flex;align-items:center;
+justify-content:center;text-align:center;
+}
+.container{width:92%;max-width:850px;padding:35px 20px}
+.logo{font-size:15px;letter-spacing:5px;color:#00eaff;text-shadow:0 0 15px #00eaff}
+h1{font-size:clamp(32px,7vw,58px);margin:25px 0 10px;text-shadow:0 0 15px #00eaff,0 0 35px #006eff}
+.subtitle{color:#a9b9d6;font-size:17px;line-height:1.8}
+.line{width:120px;height:3px;margin:25px auto;background:#00eaff;box-shadow:0 0 15px #00eaff}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:35px}
+.card{background:#111a30;border:1px solid #087fbd;border-radius:18px;padding:25px 15px;box-shadow:0 0 18px #007bff33;transition:.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 25px #00cfff77}
+.card h2{color:#00eaff}
+.card p{color:#bdcbe0;line-height:1.7}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:linear-gradient(90deg,#007bff,#00d9ff);color:white;font-size:17px;font-weight:bold;cursor:pointer}
+button:hover{box-shadow:0 0 18px #00d9ff}
+.language{position:absolute;top:20px;left:20px;width:auto;padding:10px 18px}
+footer{margin-top:40px;color:#71839f;font-size:13px}
+@media(max-width:550px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<button class="language" onclick="changeLanguage()">English</button>
+<div class="container">
+<div class="logo">AL-HUDA UNIVERSITY COLLEGE</div>
+<h1>AL-HUDA CHALLENGE</h1>
+<div class="line"></div>
+<p class="subtitle" id="subtitle">
+منصة التحدي والإبداع الجامعي
+<br>اكتشف ذكاءك، نافس زملاءك، واصنع الفوز!
+</p>
+<div class="cards">
+<div class="card">
+<h2 id="studentTitle">🎓 دخول الطالب</h2>
+<p id="studentText">شارك في المسابقة من هاتفك ونافس زملاءك مباشرة.</p>
+<button onclick="alert('سيتم تفعيل دخول الطلاب في المرحلة القادمة')" id="studentButton">دخول المسابقة</button>
+</div>
+<div class="card">
+<h2 id="adminTitle">⚙️ لوحة المدير</h2>
+<p id="adminText">إنشاء المسابقات وإضافة الأسئلة ومتابعة النتائج.</p>
+<button onclick="alert('سيتم بناء لوحة المدير في المرحلة القادمة')" id="adminButton">دخول المدير</button>
+</div>
+</div>
+<footer>AL-HUDA CHALLENGE © 2026<br>كلية الهدى الجامعة</footer>
+</div>
+<script>
+let english=false;
+function changeLanguage(){
+english=!english;
+document.documentElement.lang=english?"en":"ar";
+document.documentElement.dir=english?"ltr":"rtl";
+document.querySelector(".language").innerText=english?"العربية":"English";
+document.getElementById("subtitle").innerHTML=english?"University Challenge & Creativity Platform<br>Discover your intelligence, compete and win!":"منصة التحدي والإبداع الجامعي<br>اكتشف ذكاءك، نافس زملاءك، واصنع الفوز!";
+document.getElementById("studentTitle").innerText=english?"🎓 Student Login":"🎓 دخول الطالب";
+document.getElementById("studentText").innerText=english?"Join the competition from your phone.":"شارك في المسابقة من هاتفك ونافس زملاءك مباشرة.";
+document.getElementById("studentButton").innerText=english?"Join Competition":"دخول المسابقة";
+document.getElementById("adminTitle").innerText=english?"⚙️ Admin Panel":"⚙️ لوحة المدير";
+document.getElementById("adminText").innerText=english?"Create competitions and manage questions.":"إنشاء المسابقات وإضافة الأسئلة ومتابعة النتائج.";
+document.getElementById("adminButton").innerText=english?"Admin Login":"دخول المدير";
+}
+</script>
+</body>
+</html>
